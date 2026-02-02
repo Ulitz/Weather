@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Weather — Dark Skyline</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://api.open-meteo.com" />
+    <link rel="preconnect" href="https://geocoding-api.open-meteo.com" />
+  </head>
+  <body>
+    <div class="background">
+      <div class="glow glow-1"></div>
+      <div class="glow glow-2"></div>
+      <div class="glow glow-3"></div>
+    </div>
+
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Weather</p>
+          <h1 class="title">Dark Skyline</h1>
+        </div>
+        <div class="actions">
+          <button id="unitToggle" class="chip" type="button" aria-pressed="false">
+            °C
+          </button>
+          <button id="locateBtn" class="chip" type="button">
+            Use my location
+          </button>
+        </div>
+      </header>
+
+      <section class="search">
+        <form id="searchForm" autocomplete="off">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search city or place"
+            aria-label="Search city or place"
+            required
+          />
+          <button class="primary" type="submit">Search</button>
+        </form>
+        <div id="status" class="status" role="status"></div>
+      </section>
+
+      <section class="hero card">
+        <div class="hero-main">
+          <div>
+            <p id="place" class="place">—</p>
+            <p id="time" class="time">—</p>
+          </div>
+          <div class="hero-temp">
+            <span id="temp">--</span>
+            <span id="tempUnit">°C</span>
+          </div>
+          <div class="hero-meta">
+            <span id="summary">—</span>
+            <span id="highLow">—</span>
+          </div>
+        </div>
+        <div class="hero-icon" id="heroIcon" aria-hidden="true">🌙</div>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <h2>Highlights</h2>
+          <div class="highlights">
+            <div>
+              <p>Feels like</p>
+              <strong id="feelsLike">—</strong>
+            </div>
+            <div>
+              <p>Humidity</p>
+              <strong id="humidity">—</strong>
+            </div>
+            <div>
+              <p>Wind</p>
+              <strong id="wind">—</strong>
+            </div>
+            <div>
+              <p>UV index</p>
+              <strong id="uv">—</strong>
+            </div>
+            <div>
+              <p>Visibility</p>
+              <strong id="visibility">—</strong>
+            </div>
+            <div>
+              <p>Precipitation</p>
+              <strong id="precip">—</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Hourly</h2>
+          <div id="hourly" class="hourly"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>7‑Day Forecast</h2>
+        <div id="daily" class="daily"></div>
+      </section>
+
+      <footer class="footer">
+        <p>
+          Data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open‑Meteo</a>.
+          No API key required.
+        </p>
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
